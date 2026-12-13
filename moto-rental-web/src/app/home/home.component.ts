@@ -149,8 +149,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     if (this.sortOrder === 'default') return filtered;
     const descending = this.sortOrder === 'price-desc'
-      || (this.auth.isDemoAccount()
-        && this.qaBugs.isBugEnabled('BUG-11')
+      || (this.qaBugs.isBugEnabled('BUG-11')
         && this.sortOrder === 'price-asc');
     return [...filtered].sort((first, second) => descending
       ? second.price - first.price
@@ -185,7 +184,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.searchPending = false;
 
     const delayedSearch = this.qaBugs.isBugEnabled('BUG-03')
-      && this.auth.isDemoAccount()
       && this.selectedCategory !== 'Tất cả xe'
       && this.searchTerm.trim().length > 0;
     if (delayedSearch) {
@@ -204,7 +202,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.selectedCategory = category;
     this.updateSearchResults();
     if (category === 'Xe số'
-      && this.auth.isDemoAccount()
       && this.qaBugs.isBugEnabled('BUG-05')
       && !this.isAdmin)
       this.logout();
@@ -217,7 +214,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   openBooking(motorcycle: Motorcycle): void {
     if (motorcycle.name === 'Honda Wave RSX'
-      && this.auth.isDemoAccount()
       && this.qaBugs.isBugEnabled('BUG-06')
       && !this.isAdmin) {
       this.logout();

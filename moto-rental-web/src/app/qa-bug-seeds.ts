@@ -1,33 +1,21 @@
-import { Injectable, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { environment } from '../environments/environment';
+import { Injectable } from '@angular/core';
 
-interface QaBugSeedResponse {
-  bugIds: string[];
-}
-
+/**
+ * Bug manifest cố ý của đồ án môn học (QA/testing).
+ *
+ * 13 lỗi cài sẵn được BẬT VĨNH VIỄN cho mọi tài khoản đúng vai trò, theo
+ * thiết kế, để tester tái hiện trên bản triển khai. KHÔNG còn phụ thuộc cờ
+ * môi trường, API cấu hình hay tài khoản demo/isDemoAccount — không ai có thể
+ * tắt nhầm. Giữ nguyên chữ ký public (load/isBugEnabled) cho tương thích.
+ */
 @Injectable({ providedIn: 'root' })
 export class QaBugSeedService {
-  private readonly http = inject(HttpClient);
-  private readonly enabledBugIds = signal<ReadonlySet<string>>(new Set(environment.productionBugIds));
-
-  load(isDemoAccount: boolean): void {
-    const productionBugIds = [
-      ...environment.productionBugIds,
-      ...(isDemoAccount ? environment.productionDemoBugIds : [])
-    ];
-    if (!environment.qaBugSeedLookup) {
-      this.enabledBugIds.set(new Set(productionBugIds));
-      return;
-    }
-
-    this.http.get<QaBugSeedResponse>(`${environment.apiUrl}/qa/bug-seeds`).subscribe({
-      next: response => this.enabledBugIds.set(new Set([...productionBugIds, ...response.bugIds])),
-      error: error => console.error('Unable to load QA bug-seed configuration.', error)
-    });
+  // Giữ chữ ký để các lời gọi hiện có tiếp tục biên dịch; không còn tác dụng.
+  load(_isDemoAccount: boolean): void {
+    // No-op: các lỗi cài sẵn luôn bật, không cần nạp cấu hình.
   }
 
-  isBugEnabled(bugId: string): boolean {
-    return this.enabledBugIds().has(bugId);
+  isBugEnabled(_bugId: string): boolean {
+    return true;
   }
 }

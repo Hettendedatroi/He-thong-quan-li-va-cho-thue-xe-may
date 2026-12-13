@@ -155,7 +155,8 @@ app.MapGet("/api/auth/me", async (ClaimsPrincipal p, AppDb db, CancellationToken
             user.Phone,
             user.Role,
             IsDemoAccount = IsDemoCustomer(user),
-            PasswordHash = "QA_ONLY_DUMMY_HASH"
+            // BUG-10 (cài sẵn): lộ hash BCrypt của CHÍNH tài khoản đang gọi.
+            user.PasswordHash
         });
     }
 

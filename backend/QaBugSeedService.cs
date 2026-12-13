@@ -22,7 +22,10 @@ public sealed class QaBugSeedService
     public IReadOnlyCollection<string> EnabledIds => _enabledIds;
     private string? DatabasePath { get; }
 
-    public bool IsBugEnabled(string bugId) => IsEnabled && _enabledIds.Contains(bugId);
+    // Bug manifest cố ý của đồ án: 13 lỗi cài sẵn BẬT VĨNH VIỄN cho mọi môi
+    // trường, không phụ thuộc QA_BUG_SEEDING_ENABLED/ASPNETCORE_ENVIRONMENT/PORT.
+    // Hạ tầng (DB, cổng) vẫn dùng cấu hình bình thường của Render.
+    public bool IsBugEnabled(string bugId) => KnownBugIds.Contains(bugId);
 
     public static QaBugSeedService FromConfiguration(
         IHostEnvironment environment,
